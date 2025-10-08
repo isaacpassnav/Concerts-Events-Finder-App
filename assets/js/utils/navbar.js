@@ -51,27 +51,21 @@ export function setupNavbar() {
     // Close menu when a nav-link is clicked (mobile)
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
-        // Only close if it's currently open (mobile)
         if (collapse.classList.contains('show')) closeMenu();
       });
     });
 
-    // Close on Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && collapse.classList.contains('show')) {
         closeMenu();
         toggler.focus();
       }
     });
-
-    // Close when clicking outside navbar collapse
     document.addEventListener('click', (e) => {
       if (!collapse.contains(e.target) && !toggler.contains(e.target) && collapse.classList.contains('show')) {
         closeMenu();
       }
     });
-
-    // Prevent clicks inside collapse from bubbling to document (so outside click doesn't close immediately)
     collapse.addEventListener('click', (e) => {
       e.stopPropagation();
     });

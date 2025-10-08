@@ -1,0 +1,91 @@
+
+:root {
+  --color-primary: #dc3545; 
+  --color-secondary: #0d0d0d; 
+  --color-accent: #f8f9fa; 
+  --color-highlight: #ffc107; 
+
+  --font-primary: 'Poppins', sans-serif;
+  --font-secondary: 'Open Sans', sans-serif;
+
+  --radius-base: 12px;
+  --transition-base: all 0.3s ease;
+}
+
+body {
+  font-family: var(--font-secondary);
+  background-color: var(--color-secondary);
+  color: var(--color-accent);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+p {
+  font-family: var(--font-secondary);
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.navbar {
+  background-color: var(--color-secondary) !important;
+  transition: var(--transition-base);
+}
+
+.navbar .nav-link {
+  font-family: var(--font-primary);
+  color: var(--color-accent) !important;
+  transition: var(--transition-base);
+}
+
+.navbar .nav-link.active {
+  color: var(--color-primary) !important;
+  font-weight: 700;
+}
+
+.navbar .nav-link:hover {
+  color: var(--color-highlight) !important;
+}
+
+
+.btn-custom {
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  border-radius: var(--radius-base);
+  transition: var(--transition-base);
+}
+
+.btn-custom:hover {
+  background-color: var(--color-highlight);
+  color: var(--color-secondary);
+}
+
+footer {
+  background-color: #111;
+  font-family: var(--font-secondary);
+  color: #ccc;
+}
+
+footer a {
+  color: var(--color-accent);
+  transition: var(--transition-base);
+}
+
+footer a:hover {
+  color: var(--color-highlight);
+}
+
+.text-highlight {
+  color: var(--color-highlight);
+}
+
+.rounded-xl {
+  border-radius: 20px;
+}
