@@ -1,4 +1,3 @@
-// ✅ geoapi.js
 const GEODB_API_KEY = import.meta.env.VITE_GEODB_API_KEY;
 const GEODB_API_HOST = import.meta.env.VITE_GEODB_API_HOST;
 const GEODB_URL = "https://wft-geo-db.p.rapidapi.com/v1/geo";
