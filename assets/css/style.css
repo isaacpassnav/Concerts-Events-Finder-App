@@ -1,9 +1,8 @@
-
 :root {
-  --color-primary: #dc3545; 
-  --color-secondary: #0d0d0d; 
-  --color-accent: #f8f9fa; 
-  --color-highlight: #ffc107; 
+  --color-primary: #dc3545;
+  --color-secondary: #0d0d0d;
+  --color-accent: #f8f9fa;
+  --color-highlight: #ffc107;
 
   --font-primary: 'Poppins', sans-serif;
   --font-secondary: 'Open Sans', sans-serif;
@@ -14,7 +13,6 @@
 
 body {
   font-family: var(--font-secondary);
-  background-color: var(--color-secondary);
   color: var(--color-accent);
   line-height: 1.6;
   margin: 0;
@@ -34,6 +32,7 @@ p {
   margin-bottom: 1rem;
 }
 
+/* Navbar */
 .navbar {
   background-color: var(--color-secondary) !important;
   transition: var(--transition-base);
@@ -54,7 +53,7 @@ p {
   color: var(--color-highlight) !important;
 }
 
-
+/* Buttons */
 .btn-custom {
   background-color: var(--color-primary);
   color: var(--color-accent);
@@ -67,21 +66,61 @@ p {
   color: var(--color-secondary);
 }
 
+/* Footer mejorado */
 footer {
-  background-color: #111;
+  width: 100%;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
   font-family: var(--font-secondary);
   color: #ccc;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+footer .text-warning,
+footer .fw-bold {
+  color: var(--color-highlight) !important;
+  font-weight: 700;
 }
 
 footer a {
   color: var(--color-accent);
   transition: var(--transition-base);
+  text-decoration: none;
 }
 
+/* Enlaces sociales mejorados */
+.social-link,
+footer a {
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.social-link:hover,
 footer a:hover {
-  color: var(--color-highlight);
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px) scale(1.1);
+  color: var(--color-highlight) !important;
 }
 
+.social-link i,
+footer a i {
+  font-size: 1.3rem;
+}
+
+/* Utilities */
 .text-highlight {
   color: var(--color-highlight);
 }

@@ -22,25 +22,26 @@ export async function searchEvents(keyword = "", location = "") {
     let cityName = "";
 
     if (location) {
-      // Primero, intentamos detectar si es país o ciudad usando GeoDB
+      // Buscar ciudades que coincidan con la ubicación
       const matches = await searchCities(location);
 
       if (matches.length > 0) {
         const first = matches[0];
-        const country = first.countryCode || ""; // GeoDB tiene un campo de país
-        const city = first.name || "";
-
-        // Si el texto coincide con un país, usamos countryCode
-        if (location.toLowerCase() === first.country.toLowerCase()) {
-          countryCode = country;
-        } else {
-          cityName = city;
-          countryCode = country;
-        }
+        
+        // ✅ SIEMPRE usar ciudad + país para mejor precisión
+        cityName = first.name;
+        countryCode = first.countryCode;
+        
+        console.log(`🌍 Ubicación detectada: ${cityName}, ${first.country} (${countryCode})`);
+      } else {
+        // Si no encuentra ciudad, asumir que es un país
+        // Ticketmaster acepta códigos ISO de 2 letras: PE, US, BR, etc.
+        console.log(`🌍 No se encontró ciudad, buscando como país: ${location}`);
+        countryCode = location.toUpperCase().substring(0, 2);
       }
     }
 
-    // Construimos los parámetros finales
+    // Construir parámetros finales
     if (countryCode) params.append("countryCode", countryCode);
     if (cityName) params.append("city", cityName);
 
@@ -57,8 +58,10 @@ export async function searchEvents(keyword = "", location = "") {
       id: event.id,
       name: event.name,
       date: event.dates?.start?.localDate || "Unknown Date",
+      time: event.dates?.start?.localTime || "Unknown Time", 
       city: event._embedded?.venues?.[0]?.city?.name || "Unknown City",
       country: event._embedded?.venues?.[0]?.country?.name || "Unknown Country",
+      venue: event._embedded?.venues?.[0]?.name || "Unknown Venue", 
       image: event.images?.[0]?.url || "https://via.placeholder.com/400x200?text=No+Image",
       url: event.url,
     }));
