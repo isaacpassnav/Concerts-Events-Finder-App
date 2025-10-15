@@ -93,3 +93,171 @@ footer a i {
 .rounded-xl {
   border-radius: 20px;
 }
+/* =========================================================
+   GENERAL BACKGROUND & LAYOUT
+   ========================================================= */
+body {
+  background: radial-gradient(circle at top left, #1a1a1a, #0d0d0d 70%);
+  color: var(--color-accent);
+}
+
+main {
+  flex-grow: 1;
+}
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+.container.my-5 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+h1, h2 {
+  color: var(--color-accent);
+}
+
+p.lead {
+  color: #ddd;
+  font-size: 1.1rem;
+}
+
+p {
+  color: #ccc;
+}
+
+/* Imagen con efecto de luz y movimiento */
+.col-md-6.text-center img {
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.2);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  max-width: 90%;
+}
+
+/* Efecto hover tipo “reveal/glow” */
+.col-md-6.text-center img:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 0 35px rgba(255, 193, 7, 0.4);
+  filter: brightness(1.1);
+}
+
+/* =========================================================
+   MEET THE DEVELOPER SECTION
+   ========================================================= */
+.bg-light {
+  background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+  color: var(--color-accent);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bg-light h2 {
+  color: var(--color-highlight);
+  font-weight: 700;
+}
+
+.bg-light p {
+  color: #ccc;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+}
+
+.bg-light .btn-dark {
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-base);
+  font-weight: 600;
+  transition: var(--transition-base);
+}
+
+.bg-light .btn-dark:hover {
+  background-color: var(--color-highlight);
+  color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+@media (max-width: 992px) {
+  .col-md-6.text-center img {
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container.my-5 {
+    text-align: center;
+  }
+
+  .col-md-6.mb-4 {
+    margin-bottom: 2rem !important;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  p.lead {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .col-md-6.text-center img {
+    max-width: 100%;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+}
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* Retrasos escalonados para efecto más dinámico */
+.fade-in.delay-1 {
+  animation-delay: 0.3s;
+}
+.fade-in.delay-2 {
+  animation-delay: 0.6s;
+}
+
+/* ===== SECCIÓN ABOUT ===== */
+h1,
+h2 {
+  font-family: var(--font-primary);
+}
+
+section.container p {
+  color: #ccc;
+}
+
+/* Imagen con sombra y animación */
+.img-fluid.rounded.shadow {
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.img-fluid.rounded.shadow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}

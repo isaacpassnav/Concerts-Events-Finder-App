@@ -1,9 +1,11 @@
 import { setupNavbar } from "../utils/navbar.js";
 import { getFavorites, removeFavorite } from "../utils/favoritesManager.js";
+import { updateFooterYear } from "../utils/footer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   setupNavbar();
   loadFavorites();
+  updateFooterYear();
 });
 
 function loadFavorites() {

@@ -66,7 +66,6 @@ p {
   color: var(--color-secondary);
 }
 
-/* Footer mejorado */
 footer {
   width: 100%;
   background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
@@ -74,13 +73,11 @@ footer {
   font-family: var(--font-secondary);
   color: #ccc;
 }
-
 footer p {
   margin: 0;
   font-size: 0.95rem;
   margin-bottom: 0.5rem;
 }
-
 footer .text-warning,
 footer .fw-bold {
   color: var(--color-highlight) !important;
@@ -107,19 +104,16 @@ footer a {
   color: var(--color-accent);
   text-decoration: none;
 }
-
 .social-link:hover,
 footer a:hover {
   background: rgba(255, 255, 255, 0.2);
   transform: translateY(-3px) scale(1.1);
   color: var(--color-highlight) !important;
 }
-
 .social-link i,
 footer a i {
   font-size: 1.3rem;
 }
-
 /* Utilities */
 .text-highlight {
   color: var(--color-highlight);
@@ -127,4 +121,100 @@ footer a i {
 
 .rounded-xl {
   border-radius: 20px;
+}
+/* =========================================================
+   HERO / SEARCH SECTION (INDEX)
+   ========================================================= */
+
+/* Fondo general del index */
+body {
+  background: radial-gradient(circle at top left, #1a1a1a, #0d0d0d 70%);
+}
+
+/* Sección principal */
+section.container.text-center.mt-5.pt-5 {
+  padding-bottom: 4rem;
+}
+
+#searchForm input[type="text"] {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-accent);
+  font-size: 1rem;
+  border-radius: var(--radius-base);
+  padding: 0.75rem 1rem;
+  transition: var(--transition-base);
+}
+
+#searchForm input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+#searchForm input:focus {
+  outline: none;
+  border-color: var(--color-highlight);
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+/* Botón de búsqueda */
+#searchForm button {
+  background-color: var(--color-primary);
+  border: none;
+  color: var(--color-accent);
+  font-weight: 600;
+  border-radius: var(--radius-base);
+  padding: 0.75rem 1.5rem;
+  transition: var(--transition-base);
+}
+
+#searchForm button:hover {
+  background-color: var(--color-highlight);
+  color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 992px) {
+  #searchForm input {
+    width: 45% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #searchForm {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #searchForm input,
+  #searchForm button {
+    width: 90% !important;
+    margin: 0 auto;
+  }
+
+  #searchForm button {
+    margin-top: 5px;
+  }
+
+  h1.display-4 {
+    font-size: 1.8rem;
+  }
+
+  p.lead {
+    font-size: 1rem;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 480px) {
+  #searchForm input {
+    font-size: 0.9rem;
+  }
+
+  #searchForm button {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+  }
 }
